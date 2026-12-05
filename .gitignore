@@ -5,6 +5,9 @@ data/interim/
 # Copia del progetto Zona Varese: senza licenza, solo per consultazione locale
 reference/
 
+# Documentazione HTML generata da scripts/build_docs.py durante la pubblicazione
+web_map/documentazione/
+
 # Ambiente Python
 .venv/
 __pycache__/

@@ -1,11 +1,16 @@
-# Pubblica la cartella web_map/ su GitHub Pages a ogni push sul ramo main.
+# Pubblica su GitHub Pages la mappa (web_map/) e la documentazione generata da docs/,
+# a ogni push sul ramo main che le modifica.
 # Prerequisito: Settings -> Pages -> Build and deployment -> Source = "GitHub Actions".
 name: Pubblica la mappa
 
 on:
   push:
     branches: [main]
-    paths: ["web_map/**", ".github/workflows/pages.yml"]
+    paths:
+      - "web_map/**"
+      - "docs/**"
+      - "scripts/build_docs.py"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +30,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Genera la documentazione HTML
+        run: uv run --no-project --with markdown python scripts/build_docs.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
