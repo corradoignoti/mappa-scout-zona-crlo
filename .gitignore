@@ -1,0 +1,15 @@
+# Dati grezzi scaricati dalla pipeline (circa 1 GB) e file intermedi rigenerabili
+data/raw/
+data/interim/
+
+# Copia del progetto Zona Varese: senza licenza, solo per consultazione locale
+reference/
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# File di sistema
+.DS_Store

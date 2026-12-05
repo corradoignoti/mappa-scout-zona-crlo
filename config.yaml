@@ -1,0 +1,55 @@
+# Configurazione della pipeline - Zona AGESCI Cremona-Lodi
+
+crs_work: "EPSG:32632"
+crs_out: "OGC:CRS84"
+
+study_area:
+  # Zona AGESCI Cremona-Lodi = Provincia di Cremona (019) + Provincia di Lodi (098)
+  name: "Zona AGESCI Cremona-Lodi"
+  province_codes: [19, 98]
+  # Buffer (m) per scegliere i gruppi delle zone vicine usati nel calcolo del gruppo più vicino
+  neighbour_buffer_m: 15000
+
+grid:
+  hex_side_m: 375
+
+dasymetric:
+  # Edifici più piccoli di questa soglia (m2) ignorati (capanni, chioschi)
+  min_building_area_m2: 30
+  # Valori OSM building=* mai residenziali
+  exclude_building_types:
+    [industrial, warehouse, hangar, barn, farm_auxiliary, cowshed, stable, sty,
+     greenhouse, silo, storage_tank, transformer_tower, service, garage, garages,
+     carport, roof, shed, ruins, construction, bunker, power, digester, tank,
+     church, chapel, cathedral, school, university, hospital, retail, commercial,
+     office, supermarket, kindergarten, train_station, parking, sports_hall, stadium]
+
+significance:
+  min_pop: 100            # cella_significativa: pop_2023 >= min_pop ...
+  min_scout_proxy: 10     # ... e bacino_scout_proxy >= min_scout_proxy
+  min_children_0_14: 10   # valida_quota_stranieri_0_14 richiede anche giovani_0_14 >= soglia
+
+weights:
+  scout: {rank_bacino_scout: 0.10, rank_quota_scout: 0.40, rank_dens_scout: 0.50}
+  fragility:
+    {rank_stranieri_0_14: 0.30, rank_basso_titolo: 0.30,
+     rank_fam_numerose: 0.20, rank_residenti_per_abit: 0.20}
+  priority: {scout: 0.50, fragility: 0.50}
+  class_threshold: 60
+
+export:
+  coord_decimals: 5
+  value_decimals: 4
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  manual: data/manual
+  out: web_map/data
+
+sources:
+  istat_sections_2023: https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip
+  istat_boundaries_2021: https://www.istat.it/storage/cartografia/basi_territoriali/2021/R03_21.zip
+  osm_extract: https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf
+  agesci_groups_xml: https://www.agesci.it/wp-content/themes/agesci/gruppi.xml.php
+  agesci_zone_page: https://lombardia.agesci.it/zona-cremona-lodi/

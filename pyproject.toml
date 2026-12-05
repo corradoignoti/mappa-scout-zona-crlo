@@ -1,0 +1,29 @@
+[project]
+name = "mappa-scout-zona-crlo"
+version = "0.1.0"
+description = "Mappa a esagoni dei gruppi scout AGESCI e degli indicatori territoriali - Zona Cremona-Lodi"
+requires-python = ">=3.11"
+dependencies = [
+    "geopandas>=1.0",
+    "shapely>=2.0",
+    "pyogrio>=0.9",
+    "pyarrow>=15",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "pyyaml>=6",
+    "requests>=2.31",
+    "osmium>=3.7",
+    "python-calamine>=0.10.0",
+    "openpyxl>=3.1.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
